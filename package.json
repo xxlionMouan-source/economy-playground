@@ -1,0 +1,13 @@
+{
+  "name": "economy-playground",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc && node build.mjs",
+    "test": "npm run build && node --test tests/*.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}
