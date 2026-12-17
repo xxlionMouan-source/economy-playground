@@ -165,3 +165,15 @@ file(
   "/*\n  Content-Security-Policy: default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n/sw.js\n  Cache-Control: no-cache",
 );
 
+file(
+  "/404.html",
+  `<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Page missing | Economy Playground</title>
+<link rel="stylesheet" href="/style.css"><main><article>
+<img src="/mark.svg" width="48" height="48" alt="">
+<small>Economy Playground / 404</small><h1>Page not found</h1>
+<p>That address doesn't lead to a lesson or a saved model. Check your link or start a new comparison.</p>
+<div class="row"><a class="btn primary" href="/play/">Open Playground</a>
+<a class="btn" href="/guides/">Browse guides</a></div></article></main></html>`,
+);

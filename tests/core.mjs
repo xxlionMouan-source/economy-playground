@@ -65,7 +65,9 @@ test("static routes, sizes and relative links", () => {
     statSync("dist/" + f).isFile(),
   );
   assert.ok(files.length < 1000);
-  assert.equal(files.filter((x) => x.endsWith(".html")).length, 11);
+  assert.equal(files.filter((x) => x.endsWith("index.html")).length, 11);
+  assert.match(read("dist/404.html", "utf8"), /noindex/);
+  assert.doesNotMatch(read("dist/sitemap.xml", "utf8"), /404/);
   for (const f of files) {
     assert.ok(statSync("dist/" + f).size < 25 * 1024 * 1024);
     assert.match(f, /\.(html|js|css|svg|png|json|txt|xml)$|^_headers$/);
@@ -79,3 +81,4 @@ test("static routes, sizes and relative links", () => {
         );
   }
 });
+
