@@ -1,7 +1,7 @@
 import {
   mkdirSync,
   writeFileSync,
-  copyFileSync,
+
   existsSync,
   readFileSync,
 } from "node:fs";
@@ -9,7 +9,7 @@ import { createHash } from "node:crypto";
 import guides from "./guides.mjs";
 import { base, project, examples } from "./dist/model.js";
 const host =
-  process.env.SITE_ORIGIN || "https://economy-playground-orbit.pages.dev";
+  process.env.SITE_ORIGIN || "https://economy-playground.pages.dev";
 if (!/^https:\/\/[a-z0-9-]+\.pages\.dev$/.test(host))
   throw Error("Set SITE_ORIGIN to your HTTPS Pages origin");
 const store =
@@ -139,7 +139,7 @@ page(
   "/docs/",
   "Documentation and FAQ",
   "How to use the calculators, examples, local storage and support channels.",
-  `<article><h1>How the planner works</h1><p>Set a baseline, then edit one value. Blue shows the new projection. The dashed line keeps the previous model. Choose Wait to find the longest individual delay. Expand the table for exact levels with rounded values.</p><p>With n upgrades owned, the next cost is first price × ratioⁿ or first price + n × step. Income is (base + n × gain) × multiplier × (1 + rebirths × bonus/100) × activity/100. Divide cost by income and sum those waits. In play, subtract available coins first and clamp the wait at zero.</p><p>One path, continuous accrual, double precision, no rounding on purchase, 2–40 levels. The tap adds one second of earnings. Rebirth bonuses add. Play progress is temporary. The Playground format is independent of Studio projects.</p><h2>Example files</h2>${names.map((n) => "<p>" + download(n) + "</p>").join("")}<h2>FAQ</h2><h3>Can I work offline?</h3><p>After the first successful cache on HTTPS or localhost, revisit in the same browser. Storage can be cleared or evicted. Export JSON to keep your inputs.</p><h3>What does a link contain?</h3><p>Both sets of inputs appear in the URL fragment. Anyone with the link can read them. Export saves just the current settings. Import accepts a matching JSON object up to 8 KiB.</p><h3>Why did a guide reset?</h3><p>Lessons reopen their example. Changes are remembered in Playground on this browser. Open a copied comparison link to restore both models.</p><h2 id="support">Support</h2><p>Report Playground problems on <a href="${repo}/issues">GitHub</a>. For Economy Lab use the creator details on the <a href="${store}">official listing</a>. Include version, seed, profile, expected and actual result and minimal steps. Omit private code and personal information. For an empty scan try a smaller configuration folder and review permissions.</p><h2 id="privacy">Privacy</h2><p>Inputs and theme use local storage. The app caches public files, uses no analytics and reads imports on device. Clear site data to remove local settings. Hosting providers process web requests. GitHub and Roblox have separate policies. Economy Lab projects in ServerStorage may be visible to place collaborators.</p><h2 id="changes">Changelog</h2><p>0.1.0 · December 2026 · First preview with comparisons, six examples and a playable loop.</p></article>`,
+  `<article><h1>How the planner works</h1><p>Set a baseline, then edit one value. Blue shows the new projection. The dashed line keeps the previous model. Choose Wait to find the longest individual delay. Expand the table for exact levels with rounded values.</p><p>With n upgrades owned, the next cost is first price × ratioⁿ or first price + n × step. Income is (base + n × gain) × multiplier × (1 + rebirths × bonus/100) × activity/100. Divide cost by income and sum those waits. In play, subtract available coins first and clamp the wait at zero.</p><p>One path, continuous accrual, double precision, no rounding on purchase, 2–40 levels. The tap adds one second of earnings. Rebirth bonuses add. Play progress is temporary. The Playground format is independent of Studio projects.</p><h2>Example files</h2>${names.map((n) => "<p>" + download(n) + "</p>").join("")}<h2>FAQ</h2><h3>Can I work offline?</h3><p>After the first successful cache on HTTPS or localhost, revisit in the same browser. Storage can be cleared or evicted. Export JSON to keep your inputs.</p><h3>What does a link contain?</h3><p>Both sets of inputs appear in the URL fragment. Anyone with the link can read them. Export saves just the current settings. Import accepts a matching JSON object up to 8 KiB.</p><h3>Why did a guide reset?</h3><p>Lessons reopen their example. Changes are remembered in Playground on this browser. Open a copied comparison link to restore both models.</p><h2 id="support">Support</h2><p>Report Playground problems on <a href="${repo}/issues">GitHub</a>. For Economy Lab use the creator details on the <a href="${store}">official listing</a>. Include version, seed, profile, expected and actual result and minimal steps. Omit private code and personal information. For an empty scan try a smaller configuration folder and review permissions.</p><h2 id="privacy">Privacy</h2><p>Inputs and theme use local storage. The app caches public files, uses no analytics and reads imports on device. Clear site data to remove local settings. Hosting providers process web requests. GitHub and Roblox have separate policies. Economy Lab projects in ServerStorage may be visible to place collaborators.</p><h2 id="changes">Changelog</h2><p>0.1.0 · December 2026 · First release with comparisons, six examples and a playable loop.</p></article>`,
 );
 file(
   "/sitemap.xml",
@@ -164,3 +164,4 @@ file(
   "/_headers",
   "/*\n  Content-Security-Policy: default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n/sw.js\n  Cache-Control: no-cache",
 );
+

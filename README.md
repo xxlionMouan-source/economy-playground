@@ -1,5 +1,7 @@
 # Economy Playground
 
+[Open the calculator](https://economy-playground.pages.dev/play/) · [Interactive lessons](https://economy-playground.pages.dev/guides/) · [Documentation](https://economy-playground.pages.dev/docs/)
+
 **How long does the next upgrade take?** Tune a single upgrade path, compare it with a pinned version and play the result in a browser. Six lessons include ready-to-edit JSON examples. No registration, tracking scripts or runtime packages.
 
 ![Desktop planner with level-by-level chart](public/desktop.png)
@@ -28,3 +30,4 @@ The separate paid Economy Lab plugin is optional. Its Studio projects, discovery
 - src/model.ts contains pure calculations. src/app.ts renders the SVG, handles controls and runs the game.
 - build.mjs creates static routes, example downloads, search metadata and an offline cache. guides.mjs holds lessons.
 - npm test checks mathematics and the built site. For Pages settings see [deployment](DEPLOY.md).
+
