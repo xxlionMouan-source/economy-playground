@@ -2,6 +2,8 @@
 
 [Open the calculator](https://economy-playground.pages.dev/play/) · [Interactive lessons](https://economy-playground.pages.dev/guides/) · [Documentation](https://economy-playground.pages.dev/docs/)
 
+Get the full Roblox plugin with more features: https://create.roblox.com/store/asset/82652118695020/Economy-Lab-Economy-Simulator-Balance-Advisor
+
 **How long does the next upgrade take?** Tune a single upgrade path, compare it with a pinned version and play the result in a browser. Six lessons include ready-to-edit JSON examples. No registration, tracking scripts or runtime packages.
 
 ![Desktop planner with level-by-level chart](public/desktop.png)
