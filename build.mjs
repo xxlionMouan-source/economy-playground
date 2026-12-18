@@ -35,13 +35,18 @@ const link = (href, title, primary = false) =>
   '">' +
   title +
   "</a>";
-const buy = link(store, "Buy on Creator Store ↗", true),
+const buy = link(store, "Get Economy Lab on the Creator Store ↗", true),
   play = link("/play/", "Open Playground →", true);
+// Direct Upload publishes dist only. Preserve the verified site's ownership file.
+const proof = "google37b05ddb6eac138b.html";
+if (host === "https://economy-playground.pages.dev")
+  file("/" + proof, readFileSync("public/" + proof));
+
 function page(path, title, desc, body, example = "") {
   urls.push(path);
   file(
     path + "index.html",
-    `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} | Economy Playground</title><meta name="description" content="${desc}"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:url" content="${host + path}"><meta property="og:image" content="${host}/preview.png"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="${host + path}"><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script>
+    `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}${path === "/lab/" ? "" : " | Economy Playground"}</title><meta name="description" content="${desc}"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:url" content="${host + path}"><meta property="og:image" content="${host}/preview.png"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="${host + path}"><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script>
 <body data-example="${example}"><a class="skip" href="#main">Skip to content</a><header><a class="logo" href="/"><img src="/mark.svg" width="38" height="38" alt="">Economy Playground</a><nav><a href="/play/">Playground</a><a href="/lab/">Economy Lab</a><a href="/guides/">Guides</a><a href="/docs/">Help</a><button id="theme">Light / dark</button></nav></header><main id="main">${body}</main><footer><a href="/docs/#privacy">Privacy</a><a href="/docs/#support">Support</a><a href="/docs/#changes">Changelog</a><a href="${repo}">GitHub ↗</a><a href="${store}">Creator Store ↗</a></footer></body></html>`,
   );
 }
@@ -78,7 +83,7 @@ const cards =
     )
     .join("") +
   "</div>";
-const compare = `<section><h2>Choose your experiment</h2><div class="cards"><div class="panel"><small>Free · Browser</small><h3>Economy Playground</h3><p>Try one currency and one upgrade path. Compare waits, play a short run and share a link. No account needed.</p>${play}</div><div class="panel"><small>Paid · Roblox Studio</small><h3>Economy Lab</h3><p>Test multiple resources, gates and player profiles. Review discovery matches, Advisor suggestions and sandbox comparisons.</p>${link("/lab/", "Explore the plugin →")}</div></div></section>`;
+const compare = `<section><h2>Choose your experiment</h2><div class="cards"><div class="panel"><small>Free · Browser</small><h3>Economy Playground</h3><p>Try one currency and one upgrade path. Compare waits, play a short run and share a link. No account needed.</p>${play}</div><div class="panel"><small>Paid · Roblox Studio</small><h3>Economy Lab</h3><p>Test multiple resources, gates and player profiles. Review discovery matches, Advisor suggestions and sandbox comparisons.</p>${link("/lab/", "Explore Economy Lab for Roblox Studio →")}</div></div></section>`;
 function art() {
   const data = project(base),
     total = data.at(-1).total;
@@ -86,14 +91,14 @@ function art() {
 }
 page(
   "/",
-  "Game economy calculator",
-  "Test upgrade pricing and rebirths with a free interactive progression calculator.",
+  "Free game economy calculator for Roblox developers",
+  "Compare upgrade prices and rebirths in Economy Playground. For multiple currencies and player profiles, explore the Economy Lab plugin for Roblox Studio.",
   `<section class="hero"><div><small>Game economy tools</small><h1>How long is the <em>next upgrade?</em></h1><p>Change a price, see the wait and play through the result. Start in your browser or test a full economy in Roblox Studio.</p><div class="row">${play}${link("/lab/", "Studio plugin")}</div></div>${art()}</section>${compare}<h2>Six playable lessons</h2>${cards}`,
 );
 page(
   "/play/",
-  "Interactive upgrade calculator",
-  "Compare progression times and play a miniature incremental game.",
+  "Upgrade cost and time-to-afford calculator",
+  "Compare linear and exponential upgrade costs, estimate wait times and play a rebirth loop in your browser. Free, with no sign-in.",
   "<small>Free sandbox / single currency</small><h1>Economy Playground</h1>" +
     widget +
     '<a href="/docs/">Formulas, limits and downloads →</a>',
@@ -114,9 +119,9 @@ for (const [slug, title, name, intro, h, math, task] of guides)
   );
 page(
   "/lab/",
-  "Economy Lab for Roblox Studio",
-  "Simulate progression across player profiles in Roblox Studio.",
-  `<article><small>Paid plugin / Roblox Studio</small><h1>Economy Lab</h1><p>Will a cheaper press actually get players through the first unlock? Test the price with the unlock still in place.</p>${buy}<h2>First press · Orchard Clicker</h2><p>In the built-in Active practice, five pickers are required. Doubling the price adds 167 seconds. Halving it saves 82.</p>${[
+  "Economy Lab – Roblox Studio economy simulator plugin",
+  "Test upgrade prices, unlocks and rebirths in Roblox Studio with Economy Lab by jakefiv5. Compare player profiles and review Balance Advisor suggestions offline.",
+  `<article><small>Paid plugin / Roblox Studio</small><h1>Economy Lab</h1><p>Economy Lab is an offline economy simulator and balance advisor for Roblox Studio by jakefiv5. Use it to test upgrade prices, multiple currencies, unlock requirements and rebirths across player profiles before a playtest.</p><p>Will a cheaper press actually get players through the first unlock? Test the price with the unlock still in place.</p>${buy}<h2>First press · Orchard Clicker</h2><p>In the built-in Active practice, five pickers are required. Doubling the price adds 167 seconds. Halving it saves 82.</p>${[
     [1500, 101],
     [3000, 183],
     [6000, 350],
@@ -133,7 +138,7 @@ page(
     )
     .join(
       "",
-    )}<h2>Repeat the experiment</h2><ol><li>Acquire the plugin through the official listing. Check the current price there. Install from your Studio inventory and open Plugins → Economy Lab in Edit mode.</li><li>Use Dashboard → Start practice. Choose 6,000 and then 1,500. Practice leaves your project alone.</li><li>In a disposable copy load Orchard Clicker. Open Simulate and try five minutes with seed 1 and variation 0.25. Start small. Check coverage and the Active first press milestone.</li><li>Save a baseline in Compare before editing. Inspect the slow profiles and run a full comparison. Copy reports as CSV or JSON.</li></ol><p>In a separate run of 1,000 simulated players per profile across seven profiles, the Active median was 3m05s. Its 10th and 90th percentiles were 2m45s and 3m33s. These are model estimates. Validate with playtests.</p><h2>What stays manual?</h2><p>Review scan matches and unsupported logic. Scanning reads accessible configuration text without running it. Test Advisor suggestions in a sandbox. Adaptive runs may reduce populations and long runs may hit limits. Check confidence. Edit game values manually in a backup. Saved projects add data to the place.</p>${buy}</article>${compare}`,
+    )}<h2>Repeat the experiment</h2><ol><li>Acquire the plugin through the official listing. Check the current price there. Install from your Studio inventory and open Plugins → Economy Lab in Edit mode.</li><li>Use Dashboard → Start practice. Choose 6,000 and then 1,500. Practice leaves your project alone.</li><li>In a disposable copy load Orchard Clicker. Open Simulate and try five minutes with seed 1 and variation 0.25. Start small. Check coverage and the Active first press milestone.</li><li>Save a baseline in Compare before editing. Inspect the slow profiles and run a full comparison. Copy reports as CSV or JSON.</li></ol><p>With the original 3,000-apple price, 7,000 simulated players ran for five simulated minutes across seven profiles. All 1,000 Active players reached the press. Their median was 3m05s. Its 10th and 90th percentiles were 2m45s and 3m33s. These are model estimates. Validate with playtests.</p><h2>Which tool should I use?</h2><p>Use the <a href="/play/">free upgrade calculator</a> for one purchase path. The separate paid plugin adds population simulations and sandbox comparisons in Studio. Start with the <a href="/guides/rebirth/">rebirth example</a> or <a href="/guides/activity/">compare casual and active progression</a>.</p><h2>What stays manual?</h2><p>Review scan matches and unsupported logic. Scanning reads accessible configuration text without running it. Test Advisor suggestions in a sandbox. Adaptive runs may reduce populations and long runs may hit limits. Check confidence. Edit game values manually in a backup. Saved projects add data to the place.</p>${buy}</article>${compare}`,
 );
 page(
   "/docs/",

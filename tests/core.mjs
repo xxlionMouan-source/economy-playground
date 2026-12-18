@@ -82,3 +82,16 @@ test("static routes, sizes and relative links", () => {
   }
 });
 
+
+test("search and site ownership", () => {
+  const lab = read("dist/lab/index.html", "utf8");
+  assert.match(lab, /<title>Economy Lab .*Roblox Studio economy simulator plugin<\/title>/);
+  assert.match(lab, /7,000 simulated players/);
+  assert.match(lab, /href="https:\/\/create.roblox.com\/store\/asset\/82652118695020\//);
+  assert.doesNotMatch(lab, /noindex/);
+  if (!process.env.SITE_ORIGIN || process.env.SITE_ORIGIN === "https://economy-playground.pages.dev") {
+    const proof = "google37b05ddb6eac138b.html";
+    assert.equal(read("dist/" + proof, "utf8").trim(), "google-site-verification: " + proof);
+    assert.ok(!read("dist/sitemap.xml", "utf8").includes(proof));
+  }
+});
